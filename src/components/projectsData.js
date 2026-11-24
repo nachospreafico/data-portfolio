@@ -219,4 +219,15 @@ export const projectsData = [
     featured: false,
     group: "Analytics Engineering",
   },
+  {
+    title: "Airline Satisfaction Prediction",
+    description:
+      "End-to-end Kaggle classification project comparing Logistic Regression, Histogram Gradient Boosting, and CatBoost, achieving 0.95777 ROC-AUC with model interpretation and performance analysis.",
+    tech: ["Python", "Pandas", "Scikit-learn", "CatBoost", "Jupyter Notebooks"],
+    links: {
+      github: "https://github.com/nachospreafico/airline-satisfaction",
+    },
+    featured: false,
+    group: "Data Science & Machine Learning",
+  },
 ];
