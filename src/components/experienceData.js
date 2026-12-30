@@ -1,37 +1,41 @@
 export const experienceData = [
   {
-    role: "Data Analyst · Global Demand Planning (Giftsets)",
-    company: "COTY",
+    company: "Coty",
+    role: "Data Analyst · Global Demand Planning (Gift Sets)",
     location: "Barcelona",
     from: "May 2024",
     to: "Present",
+    impact: "Helped reduce Value at Risk by a double-digit percentage",
+    summary:
+      "I built a Power BI dashboard backed by SQL and Python pipelines so planning teams could compare market forecasts with quotas and flag gaps before launch.",
     bullets: [
-      "Own global demand planning analytics for multi-million-unit seasonal gift set campaigns across Prestige and Consumer Beauty, supporting stock allocation, launch readiness, and commercial decisions across dozens of markets.",
-      "Designed and implemented a structured forecast challenge process, comparing market submissions against historical performance and campaign benchmarks to improve forecast realism, accountability, and downstream supply decisions.",
-      "Built and deployed a Quota vs Forecast Power BI solution backed by SQL and Python pipelines, giving global stakeholders visibility into forecast adherence and contributing to double-digit reductions in Value at Risk (VAR).",
-      "Built and maintained a campaign performance dashboard enabling stakeholders to monitor completed shipments, undershipments, and campaign execution across multiple levels of granularity, from market and brand down to individual item.",
-      "Performed statistical analysis, scenario modeling, and forecast-performance diagnostics to identify risk drivers and support decisions under uncertainty.",
-      "Partnered cross-functionally with Supply Chain, Finance, Marketing, and local market teams to define analytical needs, investigate performance drivers, ensure data consistency, and support Samp;OP decision-making.",
+      "Lead demand planning analytics for seasonal campaigns covering millions of gift sets across dozens of markets.",
+      "Introduced a forecast review process that compares market submissions with historical performance and campaign benchmarks.",
+      "Built a dashboard that lets teams trace shipment shortfalls from market and brand down to individual products.",
     ],
-    techStack:
-      "MS Excel, Power BI, Python (pandas, NumPy, Matplotlib, seaborn), SQL (MS SQL Server), SAP S/4HANA, o9 Solutions, BlueYonder/JDA, Manugistics, Azure Storage Explorer",
+    techStack: [
+      "SQL Server",
+      "Python",
+      "Power BI",
+      "Excel",
+      "SAP S/4HANA",
+      "o9 Solutions",
+    ],
   },
   {
-    role: "Data Analyst · Forecasting & Reporting (Consumer Electronics)",
     company: "Panasonic Europe",
+    role: "Data Analyst · Forecasting & Reporting (Consumer Electronics)",
     location: "Barcelona",
     from: "Aug 2021",
     to: "Apr 2024",
+    impact: "Cut manual reporting work by about 40%",
+    summary:
+      "I automated recurring data preparation and reporting with Python and VBA, giving commercial teams more consistent reports with fewer manual steps.",
     bullets: [
-      "Built and maintained Excel and Power BI dashboards to track commercial KPIs, sell-in / sell-out performance, forecast accuracy, and market trends.",
-      "Extracted, cleaned, validated, and reconciled large datasets from SAP BW and POS systems to support demand forecasting, sales analysis, and management reporting.",
-      "Automated recurring data preparation and reporting workflows using Python and VBA, reducing manual workload by ~40% and improving reporting consistency.",
-      "Analyzed forecast variances, sales trends, and performance gaps across products and markets, translating findings into data-backed corrective actions.",
-      "Partnered with Sales, Marketing, and Finance to define reporting needs, investigate performance drivers, and support commercial decision-making.",
-      "Developed data-driven budget forecasts for Black Friday and Christmas campaigns, analyzing historical sales trends, campaign performance, and demand patterns to support financial planning and resource allocation.",
-      "Performed ad hoc analysis and root-cause investigations to identify anomalies, underperformance, and emerging business risks across product and channel dimensions.",
+      "Reconciled SAP BW and point-of-sale data to support demand forecasts and sales reporting.",
+      "Built Power BI and Excel dashboards to compare sales to retailers with sales to consumers and track forecast accuracy.",
+      "Used historical sales and campaign results to forecast budgets for Black Friday and Christmas.",
     ],
-    techStack:
-      "MS Excel, Power BI, Python (pandas, NumPy), SQL (MS SQL Server), IBM Cognos Analytics, SAP S/4HANA",
+    techStack: ["Python", "VBA", "SQL Server", "Power BI", "Excel", "SAP BW"],
   },
 ];

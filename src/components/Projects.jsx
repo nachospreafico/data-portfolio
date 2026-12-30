@@ -1,83 +1,61 @@
+import { useState } from "react";
 import ProjectCard from "./ProjectCard";
 import { projectsData } from "./projectsData";
 
-const projectSections = [
-  {
-    title: "Analytics Engineering",
-    description:
-      "Data transformation, modeling, testing, and analytics-ready datasets.",
-    group: "Analytics Engineering",
-  },
-  {
-    title: "Analytics Projects",
-    description:
-      "Business analysis, experimentation, dashboards, and decision support.",
-    group: "Data & Product Analytics",
-  },
-  {
-    title: "Automation",
-    description:
-      "Python workflows that replace repetitive processes with reliable, testable systems.",
-    group: "Automation",
-  },
-  {
-    title: "Data Science & Machine Learning",
-    description:
-      "Predictive modeling, statistical learning, and end-to-end ML workflows.",
-    group: "Data Science & Machine Learning",
-  },
+const filters = [
+  "Featured",
+  "All",
+  ...new Set(projectsData.map(({ group }) => group)),
 ];
 
 const Projects = () => {
+  const [active, setActive] = useState("Featured");
+  const visible = projectsData.filter(({ featured, group }) =>
+    active === "Featured" ? featured : active === "All" || active === group,
+  );
+
   return (
-    <section id="projects" className="py-20">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section header */}
-        <div className="mb-14">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900">
-            Projects
-          </h2>
-
-          <p className="mt-2 text-slate-600 max-w-2xl">
-            Selected projects across analytics, data science, analytics
-            engineering, and automation, built around real-world business
-            problems.
-          </p>
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="scroll-mt-20 bg-white py-12 sm:py-16"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <h2
+          id="projects-title"
+          className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+        >
+          Selected projects
+        </h2>
+        <div
+          role="group"
+          aria-label="Filter projects"
+          className="mt-6 flex flex-wrap gap-2"
+        >
+          {filters.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              aria-pressed={active === filter}
+              aria-controls="project-results"
+              onClick={() => setActive(filter)}
+              className={`min-h-11 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${
+                active === filter
+                  ? "bg-blue-600 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              {filter}
+            </button>
+          ))}
         </div>
-
-        {/* Project categories */}
-        <div className="flex flex-col gap-14">
-          {projectSections.map((section) => {
-            const projects = projectsData.filter(
-              (project) => project.group === section.group,
-            );
-
-            if (projects.length === 0) return null;
-
-            return (
-              <section key={section.group}>
-                <div className="mb-6 flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
-                      {section.title}
-                    </h3>
-
-                    <p className="mt-1 text-sm text-slate-500">
-                      {section.description}
-                    </p>
-                  </div>
-
-                  <div className="hidden sm:block h-px flex-1 bg-slate-200" />
-                </div>
-
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {projects.map((project) => (
-                    <ProjectCard project={project} key={project.title} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+        <p role="status" className="my-5 text-sm text-slate-600">
+          Showing {visible.length} of {projectsData.length} projects
+        </p>
+        <div id="project-results" className="grid gap-5 md:grid-cols-2">
+          {visible.map((project) => (
+            <ProjectCard key={project.links.github} project={project} />
+          ))}
         </div>
       </div>
     </section>

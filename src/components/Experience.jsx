@@ -1,55 +1,26 @@
 import { experienceData } from "./experienceData";
-import { certifications } from "./certificationsData";
 import ExperienceCard from "./ExperienceCard";
 
-const Experience = () => {
-  return (
-    <section id="experience" className="py-20">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section header */}
-        <div className="mb-12">
-          <h2
-            className="
-            text-2xl
-            sm:text-3xl
-            font-semibold
-            text-slate-900
-          "
-          >
-            Experience
-          </h2>
-          <p
-            className="
-            mt-2
-            text-slate-600
-            max-w-2xl
-          "
-          >
-            Professional experience across data analysis, forecasting, business
-            intelligence, and automation in global organizations.
-          </p>
-        </div>
-
-        {/* Experience cards */}
-        <div className="grid gap-6">
-          {experienceData.map((exp, i) => {
-            return (
-              <ExperienceCard
-                key={i}
-                role={exp.role}
-                company={exp.company}
-                location={exp.location}
-                from={exp.from}
-                to={exp.to}
-                bullets={exp.bullets}
-                techStack={exp.techStack}
-              />
-            );
-          })}
-        </div>
+const Experience = () => (
+  <section
+    id="experience"
+    aria-labelledby="experience-title"
+    className="scroll-mt-20 bg-white py-12 sm:py-16"
+  >
+    <div className="mx-auto max-w-6xl px-6">
+      <h2
+        id="experience-title"
+        className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+      >
+        Professional experience
+      </h2>
+      <div className="mt-6 divide-y divide-slate-200 border-t border-slate-200">
+        {experienceData.map((job) => (
+          <ExperienceCard key={job.company + job.from} {...job} />
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Experience;
